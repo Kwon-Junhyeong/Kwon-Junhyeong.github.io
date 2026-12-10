@@ -42,6 +42,8 @@
   figure { margin: 14px 0 0; }
   figure img { display: block; width: 100%; height: auto; }
   figure.w720 img { max-width: 720px; }
+  video.anim { display: block; width: 100%; height: auto; aspect-ratio: 1704 / 592; margin: 14px 0 0; }
+  .cap { margin: 8px 0 16px; font-size: 15.5px; }
   table { border-collapse: collapse; margin: 6px 0 0; font-size: 16px; }
   th, td { padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); text-align: left; }
   th { border-bottom: 2px solid var(--ink); }
@@ -73,7 +75,8 @@
 </header>
 
 <main>
-<img class="hero" src="../media/robot-body-rig.jpg" width="1280" height="720" alt="The 3D-printed test box with four microphones on a tripod and a loudspeaker on another tripod in the lab, with direction marks taped on the floor">
+<video class="hero" src="../media/robot-body-scan.mp4" poster="../media/robot-body-scan.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
+       aria-label="A two-axis platform turns the test box with four microphones from one direction to the next in front of the loudspeaker, sped up"></video>
 
 <dl>
   <dt>What it is</dt>
@@ -88,7 +91,7 @@
     <li>SRP-PHAT: body-response steering and peak search</li>
     <li>RTF: microphone-pair ratios that cancel the source spectrum</li>
     <li>Modified oSpatialNet: direction and speech per speaker</li>
-    <li>3D-printed test box for measurement (photo above)</li>
+    <li>3D-printed test box for measurement (video above, sped up)</li>
   </ul></dd>
   <dt>Result</dt>
   <dd><ul>
@@ -115,6 +118,9 @@
 
 <h2>Results</h2>
 <p>The 3D-printed box with four microphones was recorded in an ordinary laboratory room from 264 directions, 2,437 one-second windows in total. The error is the angle between the estimated and the true direction.</p>
+<video class="anim" src="../media/robot-body-measured.mp4" poster="../media/robot-body-measured.jpg" width="1704" height="592" autoplay muted loop playsinline controls preload="metadata"
+       aria-label="Matching scores of the measured box over all directions, with the BEM table and with the free-field table side by side, for each of the 264 loudspeaker directions in turn"></video>
+<p class="cap">The video steps through the 264 directions row by row with the first window of each. The shading is the matching score over all directions (darker is higher), the ring marks the loudspeaker, and the square and the circle are the estimates with the BEM table and with the free-field table.</p>
 <table>
   <tr><th>Templates</th><th class="n">Median error</th><th class="n">Estimates more than 30° off</th></tr>
   <tr><td>BEM table of the box</td><td class="n">3.0°</td><td class="n">0%</td></tr>
