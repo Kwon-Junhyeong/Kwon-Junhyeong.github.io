@@ -47,18 +47,40 @@
   .links a.main:hover { background: #173C5E; }
   h2 { margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--navy);
        font-size: 24px; color: var(--navy); }
-  .lead { margin: 0 0 12px; font-size: 20px; font-weight: 600; }
   .about { margin: 0; padding: 0; list-style: none; }
   .about li { margin: 0 0 10px; }
-  .projects { margin: 0; padding: 0; list-style: none; }
-  .projects li { display: grid; grid-template-columns: 236px 1fr; gap: 6px 26px; align-items: center;
-                 padding: 16px 0; border-bottom: 1px solid var(--line); }
   .thumb { width: 236px; height: 150px; border: 1px solid var(--line); background: #FFFFFF;
            display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .projects h3 { margin: 0 0 3px; font-size: 19px; }
+  .clip { display: block; width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--line); background: #FFFFFF; }
+  .meta { margin: 0; font-size: 15px; }
+  .code { font-size: 15.5px; overflow-wrap: anywhere; }
+
+  /* first project */
+  .top { padding: 4px 0 24px; border-bottom: 1px solid var(--line); }
+  .top h3 { margin: 0; font-size: 23px; line-height: 1.3; }
+  .top .pair { display: grid; grid-template-columns: 394fr 446fr; gap: 12px; margin: 12px 0 14px; }
+  .top .pair .thumb { width: 100%; height: auto; aspect-ratio: 394 / 251; }
+  .top .pair .clip { aspect-ratio: 446 / 251; height: auto; }
+  .top p { margin: 0 0 6px; }
+
+  /* second and third projects */
+  .feature { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .feature h3 { margin: 0; font-size: 19px; line-height: 1.3; }
+  .feature .row { display: grid; grid-template-columns: 236px 267px 1fr; gap: 16px; margin-top: 10px; align-items: start; }
+  .feature .row .clip { width: 267px; height: 150px; }
+  .feature .text { font-size: 16px; line-height: 1.5; }
+  .feature .text p { margin: 0 0 6px; }
+
+  /* the other projects */
+  .projects { margin: 0; padding: 0; list-style: none; }
+  .projects li { display: grid; grid-template-columns: 160px 1fr; gap: 4px 22px; align-items: center;
+                 padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .projects .thumb { width: 160px; height: 102px; }
+  .projects h3 { margin: 0 0 2px; font-size: 18px; }
   .projects p { margin: 0; }
-  .projects .code { margin-top: 5px; font-size: 15.5px; overflow-wrap: anywhere; }
+  .projects .code { margin-top: 3px; }
+
   footer { margin: 44px 0 0; padding: 22px 0 48px; border-top: 2px solid var(--navy); }
   footer p { margin: 0; }
   @media (max-width: 680px) {
@@ -66,8 +88,12 @@
     .wrap { padding: 0 16px; }
     header { padding-top: 36px; }
     h1 { font-size: 34px; }
+    .top .pair { grid-template-columns: 1fr; }
+    .feature .row { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .feature .row .thumb, .feature .row .clip { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+    .feature .text { grid-column: 1 / -1; }
     .projects li { grid-template-columns: 112px 1fr; gap: 6px 14px; align-items: start; }
-    .thumb { width: 112px; height: 84px; }
+    .projects .thumb { width: 112px; height: 72px; }
     .projects h3 { font-size: 17px; }
   }
 </style>
@@ -89,8 +115,53 @@
 
 <main>
 <section>
+  <h2>Selected projects</h2>
+
+  <article class="top">
+    <h3>Generative survivor search</h3>
+    <p class="meta">Graduation project &nbsp;|&nbsp; Dean's Award, 2026 CAU Engineering Fair &nbsp;|&nbsp; Aug – Nov 2026</p>
+    <div class="pair">
+      <div class="thumb"><img src="img/survivor.svg" alt="A search robot in a corridor and a survivor behind a wall"></div>
+      <video class="clip" src="media/survivor-run.mp4" poster="media/survivor-run.jpg" autoplay muted loop playsinline preload="metadata"
+             aria-label="The robot drives along the corridor, turns at the corner of the lockers and stops in front of the bay with the speaker, 5x speed"></video>
+    </div>
+    <p>Disaster-site search robot without a prior map: generated maps of the unseen space, weighted by what it hears (ROS 2, Jetson Orin Nano)</p>
+    <p>In 240 simulated searches with the source recognized on sight, SPL 0.923 against 0.808 for following the heard direction. In a corridor with no prior map, the robot declared arrival after 3.8 m and 63.5 s (video at 5&times; speed).</p>
+    <p class="code"><a href="generative-survivor-search/" data-goatcounter-click="case/generative-survivor-search">Case study</a> &nbsp;|&nbsp; Code: <a href="https://github.com/Kwon-Junhyeong/generative-survivor-search" data-goatcounter-click="git/generative-survivor-search">generative-survivor-search</a></p>
+  </article>
+
+  <article class="feature">
+    <h3>Sound source localization on a robot body</h3>
+    <p class="meta">KIST AI and Robotics Institute, Humanoid Research Center &nbsp;|&nbsp; Research intern &nbsp;|&nbsp; Jan – Aug 2026</p>
+    <div class="row">
+      <div class="thumb"><img src="img/robot-body.svg" alt="A robot among several people finds the one who is speaking"></div>
+      <img class="clip" src="media/robot-body-rig.jpg" alt="The 3D-printed test box with four microphones and a loudspeaker on tripods in the lab">
+      <div class="text">
+        <p>Speaker direction and speech separation with 4 microphones on a robot body</p>
+        <p>On a 3D-printed box measured from 264 directions, the body's responses give a median direction error of 3.0°; free-field responses give 4.6°.</p>
+        <p class="code"><a href="robot-body-sound-localization/" data-goatcounter-click="case/robot-body-sound-localization">Case study</a> &nbsp;|&nbsp; Code: <a href="https://github.com/Kwon-Junhyeong/robot-body-sound-localization" data-goatcounter-click="git/robot-body-sound-localization">robot-body-sound-localization</a></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <h3>Smart indoor walker</h3>
+    <p class="meta">Top Excellence Award, 2025 SDGs Social Problem-Solving Competition &nbsp;|&nbsp; Sep – Dec 2025</p>
+    <div class="row">
+      <div class="thumb"><img src="img/walker.svg" alt="A seated user rides the walker to a chosen spot"></div>
+      <video class="clip" src="media/walker-box.mp4" poster="media/walker-box.jpg" autoplay muted loop playsinline preload="metadata"
+             aria-label="The walker drives around a box in the final-round demonstration"></video>
+      <div class="text">
+        <p>Maps a room with LiDAR, drives to a clicked goal, and lifts its seat (ROS 2, Nav2)</p>
+        <p>Mapped a campus corridor and drove to destinations selected in the web console. Avoided a box in the final-round demonstration.</p>
+        <p class="code"><a href="smart-indoor-walker/" data-goatcounter-click="case/smart-indoor-walker">Case study</a> &nbsp;|&nbsp; Code: <a href="https://github.com/Kwon-Junhyeong/smart-indoor-walker" data-goatcounter-click="git/smart-indoor-walker">smart-indoor-walker</a></p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section>
   <h2>About</h2>
-  <p class="lead">I build robots that hear, see, and move.</p>
   <ul class="about">
     <li><strong>Robot audition:</strong> At the KIST AI and Robotics Institute (Humanoid Research Center), I worked on robot audition for human-robot interaction using 4-channel microphone arrays. The work included deep-learning direction-of-arrival estimation and speech separation, tested on a humanoid robot.</li>
     <li><strong>Robotics and embedded systems:</strong> I have also built ROS 2 robots with SLAM and navigation, STM32 motor-control firmware, and FPGA accelerators.</li>
@@ -99,19 +170,31 @@
 </section>
 
 <section>
-  <h2>Projects</h2>
+  <h2>Open-source tools</h2>
   <ul class="projects">
     <li>
-      <div class="thumb"><img src="img/robot-body.svg" alt="A robot among several people finds the one who is speaking" loading="lazy"></div>
-      <div><h3>Sound source localization on a robot body</h3>
-        <p>Speaker direction and speech separation with 4 microphones on a robot body</p>
-        <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/robot-body-sound-localization" data-goatcounter-click="git/robot-body-sound-localization">robot-body-sound-localization</a>, <a href="https://github.com/Kwon-Junhyeong/stl2bem" data-goatcounter-click="git/stl2bem">stl2bem</a> (<a href="https://pypi.org/project/stl2bem/" data-goatcounter-click="pypi-stl2bem">PyPI</a>, <a href="https://doi.org/10.5281/zenodo.24376763" data-goatcounter-click="doi-stl2bem">DOI</a>)</p></div>
+      <div class="thumb"><img src="img/stl2bem.svg" alt="A loudspeaker plays towards a box whose surface is a triangle mesh, with microphones on the box" loading="lazy"></div>
+      <div><h3>stl2bem</h3>
+        <p>Transfer functions of microphones on a rigid body from its STL mesh with the boundary element method, solved once per microphone instead of once per direction</p>
+        <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/stl2bem" data-goatcounter-click="git/stl2bem">stl2bem</a> (<a href="https://pypi.org/project/stl2bem/" data-goatcounter-click="pypi-stl2bem">PyPI</a>, <a href="https://doi.org/10.5281/zenodo.24376763" data-goatcounter-click="doi-stl2bem">DOI</a>)</p></div>
     </li>
+    <li>
+      <div class="thumb"><img src="img/diffractroom.svg" alt="Sound from a loudspeaker in a corridor passes a door and spreads to a microphone array in a side room" loading="lazy"></div>
+      <div><h3>diffractroom</h3>
+        <p>Multichannel room impulse responses from 2D floor plans, with the edge diffraction that carries sound through doors and around corners to microphones out of sight of the source</p>
+        <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/diffractroom" data-goatcounter-click="git/diffractroom">diffractroom</a> (<a href="https://pypi.org/project/diffractroom/" data-goatcounter-click="pypi-diffractroom">PyPI</a>, <a href="https://doi.org/10.5281/zenodo.25023329" data-goatcounter-click="doi-diffractroom">DOI</a>)</p></div>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2>More projects</h2>
+  <ul class="projects">
     <li>
       <div class="thumb"><img src="img/calibration-free.svg" alt="A humanoid robot, a four-legged robot and a person speaking" loading="lazy"></div>
       <div><h3>Localization without measured or labeled acoustic data</h3>
-        <p>Body response computed from CAD and channel delays estimated from unlabeled audio, with no trained model</p>
-        <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/calibration-free-sound-localization" data-goatcounter-click="git/calibration-free-sound-localization">calibration-free-sound-localization</a></p></div>
+        <p>Transfer functions computed from the body's geometry and channel responses learned from its own unlabeled recordings, with no trained model. Submitted to IEEE Signal Processing Letters.</p>
+        <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/geometry-initialized-self-calibration" data-goatcounter-click="git/geometry-initialized-self-calibration">geometry-initialized-self-calibration</a> (paper), <a href="https://github.com/Kwon-Junhyeong/calibration-free-sound-localization" data-goatcounter-click="git/calibration-free-sound-localization">calibration-free-sound-localization</a></p></div>
     </li>
     <li>
       <div class="thumb"><img src="img/conformal.svg" alt="A car hears the horn of the car behind it" loading="lazy"></div>
@@ -122,7 +205,7 @@
     <li>
       <div class="thumb"><img src="img/audiovisual.svg" alt="A guitar, a dog and a person, each labeled with its kind of sound" loading="lazy"></div>
       <div><h3>Audiovisual sound event localization</h3>
-        <p>DCASE 2026 Task 3 audiovisual track: low-threshold detection, a learned reranker, and dense mask output</p>
+        <p>DCASE 2026 Task 3 audiovisual track: low-threshold detection, a learned reranker, and dense mask output. 3rd place in the ranking, highest AP75 of 15 systems.</p>
         <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/audiovisual-sound-event-localization" data-goatcounter-click="git/audiovisual-sound-event-localization">audiovisual-sound-event-localization</a></p></div>
     </li>
     <li>
@@ -130,18 +213,6 @@
       <div><h3>Live captioning device</h3>
         <p>Tabletop device that labels each caption with its speaker (ROS 2, Jetson Orin Nano)</p>
         <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/live-caption-device" data-goatcounter-click="git/live-caption-device">live-caption-device</a></p></div>
-    </li>
-    <li>
-      <div class="thumb"><img src="img/walker.svg" alt="A seated user rides the walker to a chosen spot" loading="lazy"></div>
-      <div><h3>Smart indoor walker</h3>
-        <p>Maps a room with LiDAR, drives to a clicked goal, and lifts its seat (ROS 2, Nav2)</p>
-        <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/smart-indoor-walker" data-goatcounter-click="git/smart-indoor-walker">smart-indoor-walker</a></p></div>
-    </li>
-    <li>
-      <div class="thumb"><img src="img/survivor.svg" alt="A search robot in a corridor and a survivor behind a wall" loading="lazy"></div>
-      <div><h3>Generative survivor search</h3>
-        <p>Disaster-site search robot without a prior map: generated maps of the unseen space, weighted by what it hears (ROS 2, Jetson Orin Nano)</p>
-        <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/generative-survivor-search" data-goatcounter-click="git/generative-survivor-search">generative-survivor-search</a></p></div>
     </li>
     <li>
       <div class="thumb"><img src="img/gimbal.svg" alt="A camera gimbal keeps a person in frame" loading="lazy"></div>
@@ -158,13 +229,13 @@
     <li>
       <div class="thumb"><img src="img/yolo.svg" alt="A camera looks at a shelf and each product has a detection frame" loading="lazy"></div>
       <div><h3>YOLO object detection accelerator</h3>
-        <p>YOLOv2 CNN accelerator on an Artix-7 FPGA (Verilog, Nexys A7-100T)</p>
+        <p>YOLOv2 CNN accelerator on an Artix-7 FPGA (Verilog, Nexys A7-100T). 3rd Place, 2026 Deep Learning Hardware Design Contest.</p>
         <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/yolo-fpga-accelerator" data-goatcounter-click="git/yolo-fpga-accelerator">yolo-fpga-accelerator</a></p></div>
     </li>
     <li>
       <div class="thumb"><img src="img/lane-car.svg" alt="A model car keeps its lane and detects a car ahead" loading="lazy"></div>
       <div><h3>Lane-following car</h3>
-        <p>Camera-only lane following with an offloaded detector and a course state machine (Raspberry Pi)</p>
+        <p>Camera-only lane following with an offloaded detector and a course state machine (Raspberry Pi). Excellence Award, 2025 Autonomous Driving Contest.</p>
         <p class="code">Code: <a href="https://github.com/Kwon-Junhyeong/lane-following-car" data-goatcounter-click="git/lane-following-car">lane-following-car</a></p></div>
     </li>
   </ul>

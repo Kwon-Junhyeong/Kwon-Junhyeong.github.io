@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative Survivor Search | Junhyeong Kwon</title>
+<meta name="description" content="A ground robot that searches a disaster site for a person calling from behind a wall, starting without a map: generated maps of the unseen space, weighted by what it hears.">
+<meta name="author" content="Junhyeong Kwon">
+<link rel="canonical" href="https://kwon-junhyeong.github.io/generative-survivor-search/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Generative Survivor Search | Junhyeong Kwon">
+<meta property="og:url" content="https://kwon-junhyeong.github.io/generative-survivor-search/">
+<style>
+  :root { --navy: #1F4E79; --ink: #111111; --line: #D5DAE0; --tint: #E7EEF5; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #FFFFFF; color: var(--ink);
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
+  a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  header { border-top: 6px solid var(--navy); padding: 26px 0 0; }
+  .back { margin: 0 0 22px; font-size: 15.5px; }
+  h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -0.5px; color: var(--navy); }
+  .meta { margin: 10px 0 0; font-size: 15.5px; }
+  .links { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { display: inline-block; padding: 8px 16px; border: 1.5px solid var(--navy); border-radius: 6px;
+             font-weight: 600; text-decoration: none; }
+  .links a.main { background: var(--navy); color: #FFFFFF; }
+  .links a:hover { background: var(--tint); }
+  .links a.main:hover { background: #173C5E; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 24px 0 0; border: 1px solid var(--line); }
+  dl { display: grid; grid-template-columns: 150px 1fr; gap: 14px 20px; margin: 28px 0 0; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  dd ul { margin: 0; padding-left: 20px; }
+  dd li { margin: 0 0 4px; }
+  h2 { margin: 48px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--navy);
+       font-size: 24px; color: var(--navy); }
+  h3 { margin: 30px 0 6px; font-size: 19px; }
+  p { margin: 0 0 12px; }
+  figure { margin: 14px 0 0; }
+  figure img { display: block; width: 100%; height: auto; }
+  footer { margin: 48px 0 0; padding: 22px 0 48px; border-top: 2px solid var(--navy); }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    h1 { font-size: 32px; }
+    dl { grid-template-columns: 1fr; gap: 4px; }
+    dd { margin-bottom: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="back"><a href="../">Junhyeong Kwon, all projects</a></p>
+  <h1>Generative Survivor Search</h1>
+  <p class="meta">Graduation project at Chung-Ang University &nbsp;|&nbsp; Dean's Award, 2026 CAU Engineering Fair &nbsp;|&nbsp; Aug – Nov 2026</p>
+  <ul class="links">
+    <li><a class="main" href="https://github.com/Kwon-Junhyeong/generative-survivor-search" data-goatcounter-click="git/generative-survivor-search">Code</a></li>
+    <li><a href="https://github.com/Kwon-Junhyeong/Kwon-Junhyeong/blob/main/Kwon_Portfolio_EN.pdf" data-goatcounter-click="pdf">Portfolio (PDF), pp. 14–15</a></li>
+  </ul>
+</header>
+
+<main>
+<video src="../media/survivor-run.mp4" poster="../media/survivor-run.jpg" autoplay muted loop playsinline controls preload="metadata"
+       aria-label="The robot drives along the corridor, turns at the corner of the lockers and stops in front of the bay with the speaker, 5x speed"></video>
+
+<dl>
+  <dt>What it is</dt>
+  <dd>A robot that searches a disaster site for a survivor behind a wall, starting without a map.</dd>
+  <dt>Why it matters</dt>
+  <dd>Disaster damage can make existing maps unusable. LiDAR and cameras cannot see behind walls, and sound diffracts around doorways and corners.</dd>
+  <dt>What I built</dt>
+  <dd><ul>
+    <li>Acoustic model that separates sources and estimates their directions of arrival, trained on wave simulations with diffraction</li>
+    <li>Generative model that produces eight possible maps of the unseen space, weighted by the recorded sound</li>
+    <li>Robot from chassis to software: Arduino firmware, ROS 2, C++ hardware interface and camera node</li>
+  </ul></dd>
+  <dt>Result</dt>
+  <dd><ul>
+    <li>240 simulated searches, source recognized on sight: SPL (success weighted by path length) 0.923, vs. 0.808 following the heard direction and 0.581 without sound</li>
+    <li>Corridor run, no prior map: arrival declared after 3.8 m and 63.5 s; source estimate 0.4 m from the hidden speaker (video above, 5&times; speed)</li>
+  </ul></dd>
+</dl>
+
+<h2>System</h2>
+<figure><img src="../img/gss/system.png" width="1660" height="1484" alt="Where each part runs: sensors and ROS 2 nodes on the Jetson, the acoustic model on a GPU PC, the wheel speed loop on an Arduino Nano"></figure>
+<p style="margin-top:14px">The Jetson Orin Nano runs the sensors, RTAB-Map, the EKF, Nav2 and the search node. After each stop the robot sends the last 3.02 s of its four raw microphone channels to the acoustic model, which runs as a service on a GPU PC. An Arduino Nano closes the speed loop of the wheels.</p>
+
+<h2>Design</h2>
+<h3>Training sound that bends around walls</h3>
+<p>Behind a wall the first sound to reach the robot has been diffracted at a door edge, which the image-source method does not model. The training impulse responses come from a 2D finite-difference time-domain solver on a 1.1 cm grid, valid to 2.8 kHz. A causal network separates up to three sources and gives each a direction and its activity, and BEATs picks the human one.</p>
+<figure><img src="../img/gss/hear.png" width="1660" height="498" alt="One listen of a simulated search: four microphone signals, the backbone, the three heads with the separated signal, direction and activity of each slot, and the BEATs human-sound score that picks the target slot"></figure>
+
+<h3>Generated maps, computed posterior</h3>
+<p>Beyond the edge of the LiDAR map a corridor may turn or split. A conditional U-Net draws eight consistent layouts with 10 DDIM steps and keeps every observed cell. On each map the shortest free path gives the direction the sound should arrive from, so the posterior over source cells is computed exactly and each map is weighted by how well it explains what was heard. On the Jetson the eight maps and their posteriors take 0.96 s.</p>
+<figure><img src="../img/gss/maps.png" width="1660" height="467" alt="The SLAM map, a small U-Net, the source posterior on four of the eight generated maps with their weights, and the weighted sum with the true source and the next goal"></figure>
+
+<h2>Results</h2>
+<p><strong>Simulation.</strong> 240 searches on 60 test maps not used in training; the start never sees the source and is at least 6 m of shortest path from it. With the source recognized on sight, the generated maps reached an SPL of 0.923, the same as the true map, against 0.808 for following the heard direction and 0.581 for searching without sound.</p>
+<figure><img src="../img/gss/result.png" width="1661" height="433" alt="SPL of each of the 240 searches for three methods"></figure>
+<p style="margin-top:18px"><strong>Robot.</strong> In a building corridor a speaker played speech behind a corner of lockers, out of sight from the start. The robot started without a map, listened at five stops and declared arrival after 3.8 m and 63.5 s, with its source estimate 0.4 m from the speaker.</p>
+<figure><img src="../img/gss/run.png" width="1660" height="711" alt="The five stops on the robot's SLAM map with the heard directions and the probability that the source is within 1 m, and the eight maps generated at the first stop"></figure>
+</main>
+
+<footer>
+  <p>Code, setup and the full description: <a href="https://github.com/Kwon-Junhyeong/generative-survivor-search" data-goatcounter-click="git/generative-survivor-search">github.com/Kwon-Junhyeong/generative-survivor-search</a></p>
+  <p><a href="../">All projects</a> &nbsp;|&nbsp; <a href="mailto:meoruu00@gmail.com" data-goatcounter-click="email">meoruu00@gmail.com</a></p>
+</footer>
+
+</div>
+<script data-goatcounter="https://kwon-junhyeong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

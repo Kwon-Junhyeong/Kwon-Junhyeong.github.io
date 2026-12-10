@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Indoor Walker | Junhyeong Kwon</title>
+<meta name="description" content="A powered indoor walker that carries a seated user between rooms: a destination selected on a map in the web console, ROS 2 navigation on board, and a seat that lifts to a bed, a chair or a toilet.">
+<meta name="author" content="Junhyeong Kwon">
+<link rel="canonical" href="https://kwon-junhyeong.github.io/smart-indoor-walker/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Smart Indoor Walker | Junhyeong Kwon">
+<meta property="og:url" content="https://kwon-junhyeong.github.io/smart-indoor-walker/">
+<style>
+  :root { --navy: #1F4E79; --ink: #111111; --line: #D5DAE0; --tint: #E7EEF5; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #FFFFFF; color: var(--ink);
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
+  a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  header { border-top: 6px solid var(--navy); padding: 26px 0 0; }
+  .back { margin: 0 0 22px; font-size: 15.5px; }
+  h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -0.5px; color: var(--navy); }
+  .meta { margin: 10px 0 0; font-size: 15.5px; }
+  .links { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { display: inline-block; padding: 8px 16px; border: 1.5px solid var(--navy); border-radius: 6px;
+             font-weight: 600; text-decoration: none; }
+  .links a.main { background: var(--navy); color: #FFFFFF; }
+  .links a:hover { background: var(--tint); }
+  .links a.main:hover { background: #173C5E; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 24px 0 0; border: 1px solid var(--line); }
+  dl { display: grid; grid-template-columns: 150px 1fr; gap: 14px 20px; margin: 28px 0 0; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  dd ul { margin: 0; padding-left: 20px; }
+  dd li { margin: 0 0 4px; }
+  h2 { margin: 48px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--navy);
+       font-size: 24px; color: var(--navy); }
+  h3 { margin: 30px 0 6px; font-size: 19px; }
+  p { margin: 0 0 12px; }
+  figure { margin: 14px 0 0; }
+  figure img { display: block; width: 100%; height: auto; }
+  figure.native img { max-width: 720px; border: 1px solid var(--line); }
+  footer { margin: 48px 0 0; padding: 22px 0 48px; border-top: 2px solid var(--navy); }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    h1 { font-size: 32px; }
+    dl { grid-template-columns: 1fr; gap: 4px; }
+    dd { margin-bottom: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="back"><a href="../">Junhyeong Kwon, all projects</a></p>
+  <h1>Smart Indoor Walker</h1>
+  <p class="meta">Top Excellence Award, 2025 SDGs Social Problem-Solving Competition &nbsp;|&nbsp; Sep – Dec 2025</p>
+  <ul class="links">
+    <li><a class="main" href="https://github.com/Kwon-Junhyeong/smart-indoor-walker" data-goatcounter-click="git/smart-indoor-walker">Code</a></li>
+    <li><a href="https://github.com/Kwon-Junhyeong/Kwon-Junhyeong/blob/main/Kwon_Portfolio_EN.pdf" data-goatcounter-click="pdf">Portfolio (PDF), pp. 12–13</a></li>
+  </ul>
+</header>
+
+<main>
+<video src="../media/walker-box.mp4" poster="../media/walker-box.jpg" autoplay muted loop playsinline controls preload="metadata"
+       aria-label="The walker drives around a box in the final-round demonstration"></video>
+
+<dl>
+  <dt>What it is</dt>
+  <dd>A powered indoor walker for people who need help sitting down, standing up or walking when no caregiver is home. It carries a seated user.</dd>
+  <dt>Why it matters</dt>
+  <dd>In Korea, over 70% of falls among older adults happen at home (KDCA; Korea Consumer Agency). Conventional walkers do not carry a seated user.</dd>
+  <dt>What I built</dt>
+  <dd><ul>
+    <li>Walker design: a frame built to bear a seated user</li>
+    <li>ROS 2: Cartographer SLAM, Nav2 goal navigation</li>
+    <li>Obstacle avoidance using live LiDAR scans (tested in simulation)</li>
+    <li>Electronics and firmware: wheel motor control, encoder odometry, seat-lift control</li>
+    <li>Web console: live map and goal selection by touch</li>
+  </ul></dd>
+  <dt>Result</dt>
+  <dd><ul>
+    <li>Mapped a campus corridor and drove to a destination selected in the web console</li>
+    <li>Built from KRW 320,000 of parts; a caregiver costs about KRW 2 million a month</li>
+  </ul></dd>
+</dl>
+
+<h2>Problem and users</h2>
+<p>The walker is designed for people who cannot walk on their own and need to move while seated, and for people who can walk but have difficulty indoors, especially when going to the toilet, sitting down or standing up. It keeps the user seated while it drives between rooms and adjusts the seat height to a bed, a chair or a toilet. The seat lift also assists standing up. The design targets four places in the home: the bed, the toilet, the kitchen sink and the sofa.</p>
+<figure><img src="../img/walker/scenes.png" width="1800" height="964" alt="The four places in a home the walker was designed for, linked to the on-screen map"></figure>
+
+<h2>System</h2>
+<figure><img src="../img/walker/system.png" width="1661" height="1274" alt="On the RDK X5, Cartographer and Nav2 with the goal bridge from the web console and the obstacle avoidance node drive the base driver; on the Arduino, the firmware counts encoder edges and drives the wheel motors and the two seat actuators"></figure>
+<p style="margin-top:14px">Cartographer, Nav2, rosbridge and the LiDAR driver are used unmodified. The frame, the electronics, the Arduino firmware, the ROS 2 nodes (motor driver, odometry, IMU, goal bridge, obstacle avoidance), the robot model and the web console were built for this project. Mapping, localization and path planning run on the RDK X5; the browser only displays the map and sends goals, so the control loop does not depend on the network.</p>
+
+<h2>Design</h2>
+<h3>Frame and seat lift</h3>
+<p>The base is a U-shaped frame open at the rear, so the user can sit down directly from a bed or a sofa; a removable bar closes it. Two linear actuators at the front corners raise and lower the entire upper frame. They were chosen over a stepper with a lead screw and over servos because they cost less and run from a standard DC motor driver.</p>
+<figure><img src="../img/walker/frame.png" width="1800" height="580" alt="The walker with the seat lowered, with the back opened and with the seat raised"></figure>
+
+<h3>Two controllers</h3>
+<p>An Arduino Uno counts the encoder edges in interrupts and drives the wheel motors and the seat actuators, so Linux timing cannot delay pulse counting. The RDK X5 runs ROS 2 and exchanges short text messages with it over USB serial. Only the latest wheel command is applied, and the encoder counts are cumulative, so a lost message delays one odometry update but loses no distance. The left and right encoder readings differed by 5%; a scale factor per wheel keeps odometry from showing straight travel as curved.</p>
+
+<h3>Goal navigation from the web console</h3>
+<p>The web console connects to ROS 2 through rosbridge. A destination selected on the map goes to Nav2 as a navigation goal, and Nav2 plans and follows a path on the saved map. In the run below on the campus corridor map, Nav2's path appears in orange and the walker's position (red) moves from the start (green) to the destination.</p>
+<figure class="native"><img src="../img/walker/navigation.gif" width="720" height="320" alt="The web console during a run: a destination is selected and the walker's position moves along the path to it"></figure>
+
+<h2>Results</h2>
+<p><strong>On the hardware.</strong> Cartographer mapped a campus corridor, and the walker drove to destinations selected in the web console. The seat lift, the rear opening and obstacle avoidance around a box were demonstrated in the final round of the competition (video above).</p>
+<p style="margin-top:18px"><strong>In simulation.</strong> The obstacle avoidance mode plans with A* on a 5 cm grid rebuilt from each LiDAR scan. In a corridor 2.8 m wide with three obstacles, it reached a goal 7.5 m ahead, and the walker's outline (radius 0.30 m) came no closer than 16 cm to a wall.</p>
+<figure><img src="../img/walker/avoidance.png" width="1800" height="614" alt="The path of the avoidance mode in a simulated corridor, with the closest approach to a wall"></figure>
+</main>
+
+<footer>
+  <p>Code, setup and the full description: <a href="https://github.com/Kwon-Junhyeong/smart-indoor-walker" data-goatcounter-click="git/smart-indoor-walker">github.com/Kwon-Junhyeong/smart-indoor-walker</a></p>
+  <p><a href="../">All projects</a> &nbsp;|&nbsp; <a href="mailto:meoruu00@gmail.com" data-goatcounter-click="email">meoruu00@gmail.com</a></p>
+</footer>
+
+</div>
+<script data-goatcounter="https://kwon-junhyeong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

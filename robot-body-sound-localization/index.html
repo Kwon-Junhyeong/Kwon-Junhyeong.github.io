@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Source Localization on a Robot Body | Junhyeong Kwon</title>
+<meta name="description" content="Speaker direction and speech separation with four microphones on a robot body: the body's responses are computed from its shape with the boundary element method and used to localize speakers and to synthesize training audio.">
+<meta name="author" content="Junhyeong Kwon">
+<link rel="canonical" href="https://kwon-junhyeong.github.io/robot-body-sound-localization/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sound Source Localization on a Robot Body | Junhyeong Kwon">
+<meta property="og:url" content="https://kwon-junhyeong.github.io/robot-body-sound-localization/">
+<style>
+  :root { --navy: #1F4E79; --ink: #111111; --line: #D5DAE0; --tint: #E7EEF5; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #FFFFFF; color: var(--ink);
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
+  a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  header { border-top: 6px solid var(--navy); padding: 26px 0 0; }
+  .back { margin: 0 0 22px; font-size: 15.5px; }
+  h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -0.5px; color: var(--navy); }
+  .meta { margin: 10px 0 0; font-size: 15.5px; }
+  .links { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { display: inline-block; padding: 8px 16px; border: 1.5px solid var(--navy); border-radius: 6px;
+             font-weight: 600; text-decoration: none; }
+  .links a.main { background: var(--navy); color: #FFFFFF; }
+  .links a:hover { background: var(--tint); }
+  .links a.main:hover { background: #173C5E; }
+  .hero { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 24px 0 0; border: 1px solid var(--line); }
+  dl { display: grid; grid-template-columns: 150px 1fr; gap: 14px 20px; margin: 28px 0 0; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  dd ul { margin: 0; padding-left: 20px; }
+  dd li { margin: 0 0 4px; }
+  h2 { margin: 48px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--navy);
+       font-size: 24px; color: var(--navy); }
+  h3 { margin: 30px 0 6px; font-size: 19px; }
+  p { margin: 0 0 12px; }
+  figure { margin: 14px 0 0; }
+  figure img { display: block; width: 100%; height: auto; }
+  figure.w720 img { max-width: 720px; }
+  table { border-collapse: collapse; margin: 6px 0 0; font-size: 16px; }
+  th, td { padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); text-align: left; }
+  th { border-bottom: 2px solid var(--ink); }
+  td.n, th.n { text-align: right; padding-left: 24px; }
+  footer { margin: 48px 0 0; padding: 22px 0 48px; border-top: 2px solid var(--navy); }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    h1 { font-size: 32px; }
+    dl { grid-template-columns: 1fr; gap: 4px; }
+    dd { margin-bottom: 12px; }
+    table { font-size: 15px; }
+    td.n, th.n { padding-left: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="back"><a href="../">Junhyeong Kwon, all projects</a></p>
+  <h1>Sound Source Localization on a Robot Body</h1>
+  <p class="meta">KIST AI and Robotics Institute, Humanoid Research Center &nbsp;|&nbsp; Research intern &nbsp;|&nbsp; Jan – Aug 2026</p>
+  <ul class="links">
+    <li><a class="main" href="https://github.com/Kwon-Junhyeong/robot-body-sound-localization" data-goatcounter-click="git/robot-body-sound-localization">Code</a></li>
+    <li><a href="https://github.com/Kwon-Junhyeong/Kwon-Junhyeong/blob/main/Kwon_Portfolio_EN.pdf" data-goatcounter-click="pdf">Portfolio (PDF), pp. 2–3</a></li>
+  </ul>
+</header>
+
+<main>
+<img class="hero" src="../media/robot-body-rig.jpg" width="1280" height="720" alt="The 3D-printed test box with four microphones on a tripod and a loudspeaker on another tripod in the lab, with direction marks taped on the floor">
+
+<dl>
+  <dt>What it is</dt>
+  <dd>Sound source localization and speech separation using 4 body-mounted microphones for human-robot interaction (HRI).</dd>
+  <dt>Why it matters</dt>
+  <dd><ul>
+    <li>Several people speak at once. The robot must locate speakers and separate their speech.</li>
+    <li>The robot's body scatters sound, making free-field methods less accurate.</li>
+  </ul></dd>
+  <dt>What I built</dt>
+  <dd><ul>
+    <li>SRP-PHAT: body-response steering and peak search</li>
+    <li>RTF: microphone-pair ratios that cancel the source spectrum</li>
+    <li>Modified oSpatialNet: direction and speech per speaker</li>
+    <li>3D-printed test box for measurement (photo above)</li>
+  </ul></dd>
+  <dt>Result</dt>
+  <dd><ul>
+    <li>oSpatialNet, simulated: azimuth error 2.1°, SI-SDR improvement 13.2 dB</li>
+    <li>Measured box, SRP-PHAT: 3.0° with body responses, 4.6° with free-field responses</li>
+  </ul></dd>
+</dl>
+
+<h2>Problem</h2>
+<p>A robot that talks with several people has to find the direction of the person speaking. Its microphones sit on its body, and the body shadows the sound and diffracts it around the surface before it reaches the microphones on the far side. Localization methods that assume microphones in free field then compare the recordings with responses that the body never produces. On the measured box, free-field responses leave 11% of the estimates more than 30° off.</p>
+<figure><img src="../img/rb/situation.png" width="1660" height="756" alt="A robot among several people finds the one who speaks; on the box, the two microphones facing the speaker get the direct sound and the two on the far face, in the acoustic shadow, get the sound diffracted around the body"></figure>
+
+<h2>System</h2>
+<figure><img src="../img/rb/system.png" width="1660" height="1116" alt="Three parts: once per body, the BEM table from stl2bem becomes templates of the six microphone pairs; per recording, the cross-spectra are matched against the templates and the peak gives azimuth and elevation; for training audio, each image source of a random room is filtered by the body's response for its direction"></figure>
+<p style="margin-top:14px">The microphone responses are computed from the body's shape and the microphone positions with the boundary element method (BEM), using <a href="https://github.com/Kwon-Junhyeong/stl2bem" data-goatcounter-click="git/stl2bem">stl2bem</a>, and used twice: to localize speakers with SRP-PHAT and to synthesize training audio. No anechoic measurement or labeled recording of the robot is needed. Room simulation uses image sources (pyroomacoustics), with LibriSpeech speech and NOISEX-92 noise.</p>
+
+<h2>Design</h2>
+<h3>SRP-PHAT with the body's responses</h3>
+<p>For every direction on a 1° grid, the BEM table gives the unit cross-spectra of the six microphone pairs between 300 Hz and 7.5 kHz; these replace free-field steering vectors. A 16 kHz four-channel recording is scored against the templates frame by frame with partial PHAT weighting, which keeps the magnitude raised to the power 0.25. The scores of the 48 frames with the strongest peaks are averaged, and the estimate is the peak of the average, refined between grid points. No parameter is trained or tuned on the recordings.</p>
+
+<h3>Training audio through the body</h3>
+<p>Each training scene is one second of four-channel audio at 16 kHz with its true directions: LibriSpeech speech in a random room with a reverberation time of 0.2 to 1.3 s, and diffuse NOISEX-92 noise at −5 to 15 dB SNR. The room is simulated with image sources up to the 10th order, and every image source is filtered by the body's response for its own arrival direction, so the reflections are scattered by the body as well as the direct sound. The same scenes with a free-field table of the same microphones give the comparison data.</p>
+<figure class="w720"><img src="../img/rb/synthesis.png" width="1661" height="1241" alt="A room drawn to scale: a standing speaker and the body on a stand; the direct sound and the reflections from the back wall and the floor reach the body from different directions, each filtered by the body's response for its direction; diffuse noise arrives from around"></figure>
+
+<h2>Results</h2>
+<p>The 3D-printed box with four microphones was recorded in an ordinary laboratory room from 264 directions, 2,437 one-second windows in total. The error is the angle between the estimated and the true direction.</p>
+<table>
+  <tr><th>Templates</th><th class="n">Median error</th><th class="n">Estimates more than 30° off</th></tr>
+  <tr><td>BEM table of the box</td><td class="n">3.0°</td><td class="n">0%</td></tr>
+  <tr><td>Free-field table of the same microphones</td><td class="n">4.6°</td><td class="n">11%</td></tr>
+</table>
+<figure class="w720" style="margin-top:18px"><img src="../img/rb/measured.png" width="1661" height="717" alt="Share of the estimates within an error on the measured box, with the table computed from the body and with a free-field table"></figure>
+</main>
+
+<footer>
+  <p>Code, setup and the full description: <a href="https://github.com/Kwon-Junhyeong/robot-body-sound-localization" data-goatcounter-click="git/robot-body-sound-localization">github.com/Kwon-Junhyeong/robot-body-sound-localization</a></p>
+  <p><a href="../">All projects</a> &nbsp;|&nbsp; <a href="mailto:meoruu00@gmail.com" data-goatcounter-click="email">meoruu00@gmail.com</a></p>
+</footer>
+
+</div>
+<script data-goatcounter="https://kwon-junhyeong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
